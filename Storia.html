@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Per Marianna – La Nostra Fiaba</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+/* ---------------------- */
+/* MOBILE FIRST BASE STYLE */
+/* ---------------------- */
+body {
+    margin: 0;
+    font-family: "Georgia", serif;
+    background: linear-gradient(#fff4fb, #ffeaf5);
+    overflow-x: hidden;
+    color: #6b2a4d;
+}
+
+/* Title */
+header {
+    text-align: center;
+    padding: 60px 20px 40px;
+}
+h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+    color: #c63a78;
+    text-shadow: 0 0 10px #fff;
+}
+.subtitle {
+    font-size: 16px;
+    opacity: 0.8;
+}
+
+/* Heart */
+.heart-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 30px;
+}
+.heart {
+    width: 110px;
+    height: 110px;
+    background: #ff5a8c;
+    position: relative;
+    transform: rotate(-45deg);
+    cursor: pointer;
+    animation: pulse 2s infinite;
+}
+.heart:before,
+.heart:after {
+    content: "";
+    background: #ff5a8c;
+    border-radius: 50%;
+    width: 110px;
+    height: 110px;
+    position: absolute;
+}
+.heart:before { top: -55px; left: 0; }
+.heart:after { left: 55px; top: 0; }
+
+@keyframes pulse {
+    0% { transform: rotate(-45deg) scale(1); }
+    50% { transform: rotate(-45deg) scale(1.1); }
+    100% { transform: rotate(-45deg) scale(1); }
+}
+
+/* Message box */
+#messageBox {
+    width: 90%;
+    max-width: 500px;
+    background: #ffffffcc;
+    padding: 18px;
+    margin: 25px auto;
+    border-radius: 10px;
+    text-align: center;
+    font-size: 18px;
+    display: none;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+    animation: fadeIn 1s ease forwards;
+}
+@keyframes fadeIn { from {opacity:0;} to {opacity:1;} }
+
+/* Days Counter */
+.counter {
+    text-align: center;
+    font-size: 18px;
+    margin-top: 30px;
+}
+
+/* ---------------------- */
+/* LETTERA ANIMATA */
+/* ---------------------- */
+.letter-wrapper {
+    margin: 40px auto;
+    width: 90%;
+    max-width: 450px;
+    text-align: center;
+}
+
+.envelope {
+    width: 100%;
+    perspective: 1000px;
+    cursor: pointer;
+}
+
+.cover {
+    width: 100%;
+    height: 120px;
+    background: #ffcedf;
+    border-radius: 6px 6px 0 0;
+    transform-origin: top;
+    transition: transform 0.8s;
+}
+
+.paper {
+    width: 100%;
+    background: #fff;
+    min-height: 200px;
+    padding: 20px;
+    box-sizing: border-box;
+    font-size: 17px;
+    line-height: 1.4;
+    color: #6b2a4d;
+    border-radius: 0 0 6px 6px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+    display: none;
+    animation: fadeIn 1s ease forwards;
+}
+
+.envelope.open .cover {
+    transform: rotateX(-110deg);
+}
+
+.envelope.open .paper {
+    display: block;
+}
+
+/* ---------------------- */
+/* GALLERIA FOTO */
+/* ---------------------- */
+.gallery {
+    margin: 50px auto;
+    width: 92%;
+    max-width: 600px;
+}
+.gallery h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #c63a78;
+}
+.gallery-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+.gallery-grid img {
+    width: 100%;
+    border-radius: 10px;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.12);
+    object-fit: cover;
+}
+
+/* Larger screens */
+@media (min-width: 700px) {
+    h1 { font-size: 40px; }
+    .heart { width: 140px; height: 140px; }
+    .gallery-grid { grid-template-columns: 1fr 1fr 1fr; }
+}
+
+/* Snow */
+.snowflake {
+    position: fixed;
+    top: -10px;
+    color: white;
+    font-size: 18px;
+    pointer-events: none;
+    animation-name: fall;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+@keyframes fall {
+    0% { transform: translateY(-80px); opacity: 1; }
+    100% { transform: translateY(100vh); opacity: 0; }
+}
+
+audio { display:none; }
+</style>
+</head>
+
+<body>
+
+<!-- SUONO -->
+<audio id="bells" src="https://cdn.pixabay.com/download/audio/2022/03/10/audio_c4e8a0c4df.mp3?filename=soft-bells-ambient-109592.mp3"></audio>
+
+<header>
+    <h1>Per Marianna</h1>
+    <div class="subtitle">La nostra fiaba prende vita ✨</div>
+</header>
+
+<!-- Cuore -->
+<div class="heart-container">
+    <div class="heart" onclick="showMessage()"></div>
+</div>
+
+<div id="messageBox"></div>
+
+<!-- Contatore -->
+<div class="counter">
+    Siamo insieme da <span id="daysTogether"></span> giorni.  
+    <br><small>(Dal 15 maggio 2022)</small>
+</div>
+
+<!-- Lettera animata -->
+<div class="letter-wrapper">
+    <div class="envelope" onclick="toggleLetter()">
+        <div class="cover"></div>
+        <div class="paper">
+            Cara Marianna,<br><br>
+            nel libro della mia vita, tu sei la pagina più luminosa.  
+            Ogni giorno accanto a te mi insegna la bellezza, la pazienza,  
+            la dolcezza e la magia delle piccole cose.<br><br>
+            Questa è la nostra fiaba — e non smetterò mai di scriverla con te.  
+            <br><br> Con amore infinito.
+        </div>
+    </div>
+</div>
+
+<!-- Galleria Foto -->
+<div class="gallery">
+    <h2>I nostri momenti ✨</h2>
+    <div class="gallery-grid">
+        <img src="https://picsum.photos/400/400?random=1">
+        <img src="https://picsum.photos/400/400?random=2">
+        <img src="https://picsum.photos/400/400?random=3">
+    </div>
+</div>
+
+<script>
+// Neve
+function createSnow() {
+    const snow = document.createElement("div");
+    snow.classList.add("snowflake");
+    snow.textContent = "❄";
+    snow.style.left = Math.random()*100 + "vw";
+    snow.style.animationDuration = (5 + Math.random()*5) + "s";
+    document.body.appendChild(snow);
+    setTimeout(() => snow.remove(), 11000);
+}
+setInterval(createSnow, 200);
+
+// Messaggi d'amore
+const messages = [
+    "Sei la mia magia quotidiana.",
+    "La tua presenza rende tutto più dolce.",
+    "Tu sei casa, ovunque siamo.",
+    "Il tuo sorriso è la mia luce preferita.",
+    "Con te ogni giorno profuma di incanto.",
+    "Ti sceglierei altre mille volte.",
+    "Nel caos del mondo, tu sei pace.",
+    "Ogni battito del cuore racconta il tuo nome."
+];
+
+function showMessage() {
+    const bells = document.getElementById("bells");
+    bells.currentTime = 0;
+    bells.play();
+
+    const box = document.getElementById("messageBox");
+    box.textContent = messages[Math.floor(Math.random()*messages.length)];
+    box.style.display = "block";
+}
+
+// Contatore giorni insieme
+function updateDays() {
+    const start = new Date("2022-05-15");
+    const now = new Date();
+    const diff = now - start;
+    const days = Math.floor(diff / (1000*60*60*24));
+    document.getElementById("daysTogether").textContent = days;
+}
+updateDays();
+setInterval(updateDays, 60000);
+
+// Lettera animata
+function toggleLetter() {
+    document.querySelector(".envelope").classList.toggle("open");
+}
+</script>
+
+</body>
+</html>
